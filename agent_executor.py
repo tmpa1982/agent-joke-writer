@@ -9,7 +9,7 @@ class JokeWriterAgentExecutor(AgentExecutor):
         self.agent = agent
 
     async def execute(self, request_context: RequestContext, event_queue: EventQueue) -> None:
-        joke = await self.agent.invoke("67")
+        joke = await self.agent.invoke(request_context.get_user_input())
         response = new_agent_text_message(joke)
         await event_queue.enqueue_event(response)
 
