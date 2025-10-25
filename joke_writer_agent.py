@@ -18,6 +18,10 @@ class JokeWriterAgent:
             model=self.model_name,
             messages=[
                 {
+                    "role": "system",
+                    "content": "You are a hilarious joke writer. Provide funny and witty jokes based on the user's prompt.",
+                },
+                {
                     "role": "user",
                     "content": message,
                 }
